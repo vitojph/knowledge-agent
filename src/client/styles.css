@@ -1,0 +1,167 @@
+:root {
+  color: #1e1b16;
+  background: #f3efe6;
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 1px solid #c9c0b2;
+  background: #fffdf9;
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+}
+
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+
+button.primary { background: #0f6e56; color: #fff; border-color: #0f6e56; }
+
+button.danger { background: #8f2d2d; color: #fff; border-color: #8f2d2d; }
+
+input, select, textarea {
+  width: 100%;
+  border: 1px solid #c9c0b2;
+  border-radius: 6px;
+  padding: 0.4rem 0.55rem;
+  background: #fff;
+}
+
+textarea { min-height: 4.5rem; resize: vertical; }
+
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+
+header {
+  display: flex;
+  gap: 1rem;
+  align-items: end;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  background: #fffdf9;
+  border-bottom: 1px solid #e4ddd0;
+}
+
+header h1 { margin: 0; font-size: 1.25rem; }
+header p { margin: 0.15rem 0 0; color: #5e584e; font-size: 0.85rem; }
+
+.header-controls { display: flex; gap: 0.7rem; align-items: end; }
+.header-controls label { display: grid; gap: 0.2rem; font-size: 0.78rem; color: #5e584e; min-width: 9rem; }
+.header-controls input { width: 5rem; }
+
+.notice, .missing, .context-notice {
+  margin: 0.7rem 1rem 0;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+}
+
+.notice { background: #e7f3ee; border: 1px solid #b7d8cb; }
+.missing { background: #fff6e8; border: 1px solid #ead3a4; }
+.missing li + li { margin-top: 0.3rem; }
+.context-notice { background: #fffdf9; border: 1px solid #e4ddd0; color: #5e584e; }
+
+.workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr) 280px;
+  gap: 0.8rem;
+  padding: 0.8rem 1rem 1rem;
+  min-height: 0;
+}
+
+.panel {
+  background: #fffdf9;
+  border: 1px solid #e4ddd0;
+  border-radius: 10px;
+  padding: 0.8rem;
+  min-height: 0;
+  overflow: auto;
+}
+
+.panel h2 { margin: 0 0 0.6rem; font-size: 0.95rem; }
+
+.stack { display: grid; gap: 0.45rem; margin-bottom: 0.8rem; }
+.row { display: flex; gap: 0.4rem; }
+.row input { flex: 1; }
+
+.source-list, .hit-list, .message-list, .trace-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.45rem; }
+.source-list li, .hit-list li, .trace-list li { border: 1px solid #e4ddd0; border-radius: 8px; padding: 0.45rem 0.55rem; overflow-wrap: anywhere; }
+.muted { color: #5e584e; font-size: 0.85rem; }
+
+.message { border-bottom: 1px solid #eee7dc; padding: 0.7rem 0; }
+.message h3 { margin: 0 0 0.35rem; font-size: 0.82rem; color: #5e584e; font-weight: 600; }
+
+.claim { margin: 0.45rem 0; }
+.citation {
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: #e7f3ee;
+  border-color: #b7d8cb;
+  font-size: 0.78rem;
+}
+
+.ungrounded { color: #5e584e; }
+
+.gaps, .blocked, .stopped {
+  margin-top: 0.6rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+}
+
+.gaps { background: #fff6e8; border: 1px solid #ead3a4; }
+.blocked, .stopped { background: #f8ecec; border: 1px solid #e4c4c4; }
+.gaps h3, .blocked h3 { margin: 0 0 0.3rem; font-size: 0.85rem; }
+
+.conflict { margin-top: 0.7rem; }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.sides blockquote { margin: 0; padding: 0.55rem; background: #f7f4ee; border-left: 3px solid #0f6e56; }
+
+.excerpt {
+  margin-top: 0.5rem;
+  padding: 0.6rem;
+  background: #f7f4ee;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  max-height: 9rem;
+  overflow: auto;
+}
+
+.composer { display: grid; gap: 0.45rem; margin-top: 0.8rem; }
+.composer-actions { display: flex; gap: 0.4rem; justify-content: space-between; }
+
+dialog[open] {
+  position: fixed;
+  top: 6vh;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid #e4ddd0;
+  border-radius: 12px;
+  width: min(680px, calc(100% - 2rem));
+  max-height: 84vh;
+  overflow: auto;
+  padding: 1rem;
+  background: #fffdf9;
+  z-index: 2;
+}
+
+dialog pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f7f4ee;
+  padding: 0.7rem;
+  border-radius: 8px;
+}
+
+.dialog-actions { display: flex; gap: 0.5rem; justify-content: end; position: sticky; bottom: 0; background: #fffdf9; padding-top: 0.6rem; }
+
+.error { color: #8f2d2d; margin: 0.4rem 0; }
